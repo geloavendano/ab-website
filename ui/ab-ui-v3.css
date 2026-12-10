@@ -855,6 +855,12 @@ video.media[controls] { object-fit: contain; background: #000; border-radius: va
 .ph.play::after { content: "▶"; position: absolute; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--navy); box-shadow: var(--shadow-1); }
 .card > .ph { border: 0; border-bottom: 1.5px dashed rgba(36, 67, 90, .18); }
 
+/* Issuer logos: certificate cards (About) and trust badges (Donate) */
+.cert-logo { display: flex; align-items: center; justify-content: center; padding: 1.5rem; background: #fff; border-bottom: 1px solid rgba(36, 67, 90, .1); }
+.cert-logo.r-4x3 { aspect-ratio: 4 / 3; }
+.cert-logo img { width: auto; height: auto; max-width: 70%; max-height: 62%; object-fit: contain; }
+.trust-logo { display: block; align-self: flex-start; width: auto; height: 56px; margin-bottom: .35rem; }
+
 /* ---------- About hero: copy at the top, so the film's burned-in subtitles
    (bottom centre) stay clear. The scrim darkens top-down to match. ---------- */
 .hero--about { min-height: min(86svh, 820px); align-items: flex-start; }

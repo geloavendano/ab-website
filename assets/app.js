@@ -630,11 +630,6 @@
     fill("pillar-stories", stories.slice(0, 3).map(storyCard).join("") || `<p class="muted">No stories yet.</p>`);
     $("#see-other").href = "stories.html?pillar=" + p.slug;
     $("#see-other").textContent = `See all ${stories.length} ${p.name} stories`;
-    // Executive Director, Deputy Executive Director for Programs, then this pillar's Program Manager/Officer/Associate.
-    const byRole = (re) => D.team.secretariat.find((m) => re.test(m.role));
-    const team = [byRole(/^Executive Director$/), byRole(/Deputy Executive Director for Programs/),
-      ...D.team.secretariat.filter((m) => m.pillar === p.slug && /Program (Manager|Officer|Associate)/.test(m.role))].filter(Boolean);
-    fill("pillar-team", team.map(person).join(""));
     fill("pillar-others", D.pillars.filter((x) => x.slug !== p.slug).map(pillarCard).join(""));
   };
 
@@ -677,6 +672,13 @@
     </section>`;
   }
 
+  /** One block of a project's "About the project" text: a paragraph (string), a subheading ({ h }),
+   *  or a bulleted list ({ list }) whose items are plain text or { lead, text } ("Lead: text"). */
+  const descBlock = (b) => typeof b === "string" ? `<p>${esc(b)}</p>`
+    : b.h ? `<h3>${esc(b.h)}</h3>`
+    : b.list ? `<ul>${b.list.map((i) => `<li>${typeof i === "string" ? esc(i) : `<strong>${esc(i.lead)}:</strong> ${esc(i.text)}`}</li>`).join("")}</ul>`
+    : "";
+
   pages.project = () => {
     const pr = projectBy(param("id")) || D.projects[0];
     const p = pillarBy(pr.pillar);
@@ -691,7 +693,7 @@
       ${img(pr.image, "", "r-16x9", "project photo / gallery")}
       <div class="article" style="margin:32px 0 0;max-width:720px">
         <h2 id="about-project">About the project</h2>
-        ${pr.description ? pr.description.map((para) => `<p>${esc(para)}</p>`).join("")
+        ${pr.description ? pr.description.map(descBlock).join("")
           : `<p>This section explains the need the project responds to, how Angat Buhay and its partners deliver it, and who benefits. It will be written with the program team.${PH_TAG}</p>`}
         <!-- No Results section: a project's results are told through its stories (below). -->
       </div>
@@ -875,7 +877,7 @@
     </div>`).join(""));
     fill("trustees", D.team.trustees.map(person).join(""));
     fill("secretariat", D.team.secretariat.map(person).join(""));
-    fill("certs", D.certifications.map((c) => `<div class="card">${ph("certificate / logo", "r-4x3")}<div class="body"><h3>${esc(c.name)}</h3><p class="sub">${esc(c.issuer)}</p><p class="small muted" style="margin:0">${esc(c.detail)}${c.placeholder ? PH_TAG : ""}</p></div></div>`).join(""));
+    fill("certs", D.certifications.map((c) => `<div class="card">${c.logo ? `<div class="cert-logo r-4x3"><img src="${esc(c.logo)}" alt="${esc(c.issuer)} logo" loading="lazy" decoding="async"></div>` : ph("certificate / logo", "r-4x3")}<div class="body"><h3>${esc(c.name)}</h3><p class="sub">${esc(c.issuer)}</p><p class="small muted" style="margin:0">${esc(c.detail)}${c.placeholder ? PH_TAG : ""}</p></div></div>`).join(""));
   };
 
 const ACCOUNT_PLACEHOLDER = { "BDO": "0000 000 0000", "BPI": "0000-0000-00", "BPI (USD)": "0000 0000 00" };
@@ -997,7 +999,8 @@ const ACCOUNT_PLACEHOLDER = { "BDO": "0000 000 0000", "BPI": "0000-0000-00", "BP
   pages.resources = () => {
     fill("resource-list", `<table class="table"><thead><tr><th>Document</th><th>Type</th><th>Year</th><th>File</th></tr></thead><tbody>${
       D.resources.map((r) => `<tr><th scope="row">${esc(r.title)}${sampleTag(r)}</th><td data-label="Type">${esc(r.type)}</td><td data-label="Year">${r.year}</td>
-      <td data-label="File"><a href="assets/docs/${esc(r.file)}" download>Download ${esc(r.title)} (${esc(r.format)}, ${esc(r.size)})</a>${PH_TAG}</td></tr>`).join("")}</tbody></table>`);
+      <td data-label="File">${r.comingSoon ? `<span class="muted">Coming soon</span>${PH_TAG}`
+        : `<a href="assets/docs/${esc(r.file)}" download>Download ${esc(r.title)} (${esc(r.format)}, ${esc(r.size)})</a>${PH_TAG}`}</td></tr>`).join("")}</tbody></table>`);
   };
 
   pages.sitemap = () => {

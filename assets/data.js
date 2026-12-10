@@ -43,7 +43,7 @@ window.AB = {
       { fil: "Pananagutan para sa bayan", en: "Accountability in the service to the nation", icon: "sun", sky: "blue" }
     ],
     accreditation: "Angat Buhay is a non-government organization accredited by the Philippine Council for NGO Certification (PCNC) and certified with ISO 9001:2015 – Quality management systems, ensuring its commitment to transparency, accountability, and operational excellence.",
-    solicitationPermit: "DSWD-SB-PSP-S-2025-000049",
+    solicitationPermit: "DSWD-SB-PSP-S-2026-000106",
     email: "info@angatbuhay.ph",
     partnershipsEmail: "partnerships@angatbuhay.ph",
     socials: [
@@ -58,8 +58,8 @@ window.AB = {
    * image: page header photo (1600px); thumb: homepage card (800px). Photos supplied by Angat Buhay, Nov 2026. */
   pillars: [
     { slug: "public-education", image: "ui/media/pillars/public-education.jpg", thumb: "ui/media/pillars/public-education-card.jpg", name: "Public Education",
-      tagline: "Championing accessible and inclusive quality education for every Filipino",
-      description: "Angat Buhay champions accessible and inclusive quality education for every Filipino child. Through initiatives that include literacy and numeracy interventions, we promote a love for learning and ensure that students are skilled and equipped for employment. We also work with partners to provide facilities that enable effective learning, especially in the most vulnerable areas of the country." },
+      tagline: "Championing accessible and inclusive quality education for every Filipino learner",
+      description: "Angat Buhay champions accessible, inclusive, and quality education for every Filipino child. Through targeted literacy interventions, we nurture a lifelong love for learning while equipping students with the foundational skills they need to thrive in school and beyond. Alongside our partners, we also build classrooms and dormitories to create safe, effective learning environments for students in the country's most underserved communities." },
     { slug: "health-nutrition-food-security", image: "ui/media/pillars/health-nutrition-food-security.jpg", thumb: "ui/media/pillars/health-nutrition-food-security-card.jpg", name: "Health, Nutrition & Food Security",
       tagline: "Ensuring that Filipinos have access to quality healthcare and proper nutrition",
       description: "Angat Buhay aims to ensure that every Filipino has access to quality healthcare and proper nutrition. We partner with organizations and mobilize volunteers to provide holistic interventions that improve the mental well-being, nutrition, and overall health of families in need." },
@@ -80,26 +80,52 @@ window.AB = {
     { id: "makati", name: "Makati City", type: "city", parent: "ncr" },
     { id: "quezon-city", name: "Quezon City", type: "city", parent: "ncr" },
     { id: "pasig", name: "Pasig City", type: "city", parent: "ncr" },
+    { id: "manila", name: "Manila", type: "city", parent: "ncr" },
+    { id: "muntinlupa", name: "Muntinlupa City", type: "city", parent: "ncr" },
 
     { id: "r5", name: "Bicol Region (Region V)", type: "region", psgc: 500000000, parent: null },
     { id: "camarines-sur", name: "Camarines Sur", type: "province", psgc: 501700000, parent: "r5" },
     { id: "naga", name: "Naga City", type: "city", parent: "camarines-sur" },
     { id: "lupi", name: "Lupi", type: "municipality", parent: "camarines-sur" },
+    { id: "nabua", name: "Nabua", type: "municipality", parent: "camarines-sur" },
+    { id: "calabanga", name: "Calabanga", type: "municipality", parent: "camarines-sur" },
     { id: "camarines-norte", name: "Camarines Norte", type: "province", psgc: 501600000, parent: "r5" },
+    { id: "labo", name: "Labo", type: "municipality", parent: "camarines-norte" },
     { id: "albay", name: "Albay", type: "province", psgc: 500500000, parent: "r5" },
     { id: "legazpi", name: "Legazpi City", type: "city", parent: "albay" },
+    { id: "tabaco", name: "Tabaco City", type: "city", parent: "albay" },
     { id: "catanduanes", name: "Catanduanes", type: "province", psgc: 502000000, parent: "r5" },
     { id: "sorsogon", name: "Sorsogon", type: "province", psgc: 506200000, parent: "r5" },
+    { id: "castilla", name: "Castilla", type: "municipality", parent: "sorsogon" },
 
     { id: "r4a", name: "CALABARZON (Region IV-A)", type: "region", psgc: 400000000, parent: null },
     { id: "rizal", name: "Rizal", type: "province", psgc: 405800000, parent: "r4a" },
     { id: "san-mateo", name: "San Mateo", type: "municipality", parent: "rizal" },
+    { id: "taytay", name: "Taytay", type: "municipality", parent: "rizal" },
+    { id: "pililla", name: "Pililla", type: "municipality", parent: "rizal" },
     { id: "quezon-province", name: "Quezon", type: "province", psgc: 405600000, parent: "r4a" },
     { id: "polillo", name: "Polillo", type: "municipality", parent: "quezon-province" },
+    { id: "infanta", name: "Infanta", type: "municipality", parent: "quezon-province" },
+    { id: "buenavista-quezon", name: "Buenavista", type: "municipality", parent: "quezon-province" },
+    { id: "cavite", name: "Cavite", type: "province", psgc: 402100000, parent: "r4a" },
+    { id: "silang", name: "Silang", type: "municipality", parent: "cavite" },
+    { id: "dasmarinas", name: "Dasmariñas City", type: "city", parent: "cavite" },
+    { id: "laguna", name: "Laguna", type: "province", psgc: 403400000, parent: "r4a" },
+    { id: "calamba", name: "Calamba City", type: "city", parent: "laguna" },
+    { id: "cavinti", name: "Cavinti", type: "municipality", parent: "laguna" },
+
+    { id: "r3", name: "Central Luzon (Region III)", type: "region", psgc: 300000000, parent: null },
+    { id: "bulacan", name: "Bulacan", type: "province", psgc: 301400000, parent: "r3" },
+    { id: "bulakan", name: "Bulakan", type: "municipality", parent: "bulacan" },
+
+    { id: "r2", name: "Cagayan Valley (Region II)", type: "region", psgc: 200000000, parent: null },
+    { id: "cagayan", name: "Cagayan", type: "province", psgc: 201500000, parent: "r2" },
+    { id: "alcala-cagayan", name: "Alcala", type: "municipality", parent: "cagayan" },
 
     { id: "r4b", name: "MIMAROPA Region", type: "region", psgc: 1700000000, parent: null },
     { id: "palawan", name: "Palawan", type: "province", psgc: 1705300000, parent: "r4b" },
     { id: "el-nido", name: "El Nido", type: "municipality", parent: "palawan" },
+    { id: "puerto-princesa", name: "Puerto Princesa City", type: "city", parent: "palawan" },
 
     { id: "r6", name: "Western Visayas (Region VI)", type: "region", psgc: 600000000, parent: null },
     { id: "iloilo", name: "Iloilo", type: "province", psgc: 603000000, parent: "r6" },
@@ -107,32 +133,57 @@ window.AB = {
     { id: "concepcion", name: "Concepcion", type: "municipality", parent: "iloilo" },
     { id: "carles", name: "Carles", type: "municipality", parent: "iloilo" },
     { id: "cabatuan", name: "Cabatuan", type: "municipality", parent: "iloilo" },
+    { id: "maasin-iloilo", name: "Maasin", type: "municipality", parent: "iloilo" },
+    { id: "pototan", name: "Pototan", type: "municipality", parent: "iloilo" },
+    { id: "lambunao", name: "Lambunao", type: "municipality", parent: "iloilo" },
+    { id: "janiuay", name: "Janiuay", type: "municipality", parent: "iloilo" },
     { id: "aklan", name: "Aklan", type: "province", psgc: 600400000, parent: "r6" },
     { id: "malinao", name: "Malinao", type: "municipality", parent: "aklan" },
+    { id: "capiz", name: "Capiz", type: "province", psgc: 601900000, parent: "r6" },
+    { id: "pontevedra-capiz", name: "Pontevedra", type: "municipality", parent: "capiz" },
+
+    { id: "nir", name: "Negros Island Region", type: "region", psgc: 1800000000, parent: null },
+    { id: "negros-occidental", name: "Negros Occidental", type: "province", psgc: 1804500000, parent: "nir" },
+    { id: "himamaylan", name: "Himamaylan City", type: "city", parent: "negros-occidental" },
 
     { id: "r7", name: "Central Visayas (Region VII)", type: "region", psgc: 700000000, parent: null },
     { id: "cebu", name: "Cebu", type: "province", psgc: 702200000, parent: "r7" },
     { id: "liloan", name: "Liloan", type: "municipality", parent: "cebu" },
+    { id: "cebu-city", name: "Cebu City", type: "city", parent: "cebu" },
 
     { id: "r8", name: "Eastern Visayas (Region VIII)", type: "region", psgc: 800000000, parent: null },
     { id: "biliran", name: "Biliran", type: "province", psgc: 807800000, parent: "r8" },
     { id: "kawayan", name: "Kawayan", type: "municipality", parent: "biliran" },
 
     { id: "r11", name: "Davao Region (Region XI)", type: "region", psgc: 1100000000, parent: null },
-    { id: "davao-del-sur", name: "Davao del Sur", type: "province", psgc: 1102400000, parent: "r11" }
+    { id: "davao-del-sur", name: "Davao del Sur", type: "province", psgc: 1102400000, parent: "r11" },
+
+    { id: "r9", name: "Zamboanga Peninsula (Region IX)", type: "region", psgc: 900000000, parent: null },
+    { id: "isabela-city", name: "Isabela City, Basilan", type: "province", psgc: 990100000, parent: "r9" },
+
+    { id: "r12", name: "SOCCSKSARGEN (Region XII)", type: "region", psgc: 1200000000, parent: null },
+    { id: "south-cotabato", name: "South Cotabato", type: "province", psgc: 1206300000, parent: "r12" },
+    { id: "general-santos", name: "General Santos City", type: "city", parent: "south-cotabato" },
+
+    { id: "r13", name: "Caraga (Region XIII)", type: "region", psgc: 1600000000, parent: null },
+    { id: "surigao-del-norte", name: "Surigao del Norte", type: "province", psgc: 1606700000, parent: "r13" },
+    { id: "del-carmen", name: "Del Carmen", type: "municipality", parent: "surigao-del-norte" }
   ],
 
   /* ---------- Project (implementation dates ≠ publish dates) ---------- */
   projects: [
-    { id: "bayan-ko-titser-ko", participation: { status: "open", label: "Accepting new partner schools for SY 2027–2028", who: "Public elementary schools and LGUs with Grade 1–3 learners reading below grade level." }, image: "2024/09/Day-7_Don-Abella-CS-60-1024x683.jpg", pillar: "public-education", title: "Bayan Ko, Titser Ko",
-      summary: "Literacy and numeracy program for struggling early-grade learners, delivered by trained volunteer tutors.",
-      areas: ["naga", "iloilo", "quezon-city"], start: "2022-09-01", end: null, status: "published" },
-    { id: "early-learning-spaces", participation: { status: "open", label: "Accepting proposals from barangays", who: "Barangays with no Child Development Center or one housed in a temporary space." }, image: "2026/02/AB-Small-Spaces-1.jpg", pillar: "public-education", title: "Early Learning Spaces",
-      summary: "Classrooms and community-based Educare centers that give young learners safe, conducive spaces to learn.",
-      areas: ["naga"], start: "2023-06-01", end: null, status: "published" },
-    { id: "dormitory-young-women", participation: { status: "closed", label: "Completed. Not accepting new sites", who: "State universities serving young women from far-flung municipalities." }, image: "2024/09/SorSuDorm_Turnover-6-1024x683.jpg", pillar: "public-education", title: "Dormitory for Young Women",
+    { id: "bayan-ko-titser-ko", participation: { status: "open", label: "Accepting new partner schools for SY 2027–2028", who: "Public elementary schools and LGUs with Grade 1–3 learners reading below grade level." }, image: "ui/media/projects/bayan-ko-titser-ko.jpg", pillar: "public-education", title: "Bayan Ko, Titser Ko",
+      summary: "Literacy and numeracy program for struggling early-grade learners, delivered by trained volunteer tutors",
+      description: ["Bayan Ko, Titser Ko (BKTK) is a 3-to-6-month Filipino literacy program dedicated to empowering beginning and struggling readers in the early grades. By combining structured after-school tutoring with active family and community involvement, the program builds a strong foundation for lifelong reading and academic success.", {"h": "How It Works"}, {"list": [{"lead": "Volunteer Training", "text": "Before facilitating sessions, volunteer literacy tutors from partner Higher Education Institutions (HEIs) and community organizations undergo specialized training. This equips them with effective assessment and reading intervention strategies."}, {"lead": "Learner Assessment", "text": "Learners are assessed before and after the program across multiple literacy domains to identify specific reading and writing gaps, tailor learning plans, and measure progress over the 3-to-6-month period."}, {"lead": "Literacy Intervention Sessions (Tutoring)", "text": "Participating learners attend regular 1-to-1.5-hour after-school tutoring sessions delivered by trained volunteer tutors from partner Higher Education Institutions."}]}],
+      areas: ["manila", "quezon-city", "pasig", "muntinlupa", "taytay", "san-mateo", "pililla", "silang", "dasmarinas", "calamba", "bulakan", "naga", "tabaco", "nabua", "himamaylan", "general-santos"], start: "2022-09-01", end: null, status: "published" },
+    { id: "early-learning-spaces", participation: { status: "open", label: "Accepting proposals from barangays", who: "Barangays with no Child Development Center or one housed in a temporary space." }, image: "ui/media/projects/early-learning-spaces.jpg", pillar: "public-education", title: "Classrooms for Early-Grade Learners",
+      summary: "Classrooms and Community-Based Early Childhood Care and Development (ECCD) centers that provide young learners with safe spaces conducive to learning.",
+      description: ["The Angat Buhay Classroom Project is a one-story, two-classroom building initiative that helps close the country's school infrastructure gap.", "Using a standardized model, the project builds safe learning spaces in underserved communities while equipping teachers with the tools for effective instruction.", "Each classroom is a functional, move-in-ready facility tailored for early-grade learners. Every unit comes complete with:", {"list": ["Toilet and Handwashing Facility", "Classroom furniture (chairs and tables)", "A chalkboard, shelves, built-in cabinets, and storage units", "Light fixtures, electric fans, and electrical outlets", "Storybooks and assorted teaching supplies"]}],
+      areas: ["cavinti", "buenavista-quezon", "calabanga", "naga", "alcala-cagayan", "maasin-iloilo", "pototan", "lambunao", "cabatuan", "janiuay", "pontevedra-capiz", "general-santos", "del-carmen", "isabela-city"], start: "2023-06-01", end: null, status: "published" },
+    { id: "dormitory-young-women", participation: { status: "closed", label: "Completed. Not accepting new sites", who: "Public secondary schools and local colleges and universities serving young women from far-flung areas." }, image: "ui/media/projects/dormitory-young-women.jpg", pillar: "public-education", title: "Dormitory for Young Women",
       summary: "Safe, secure living spaces for young women from far-flung areas so they can pursue their education.",
-      areas: ["sorsogon", "palawan"], start: "2023-01-15", end: "2024-03-30", status: "published" },
+      description: ["The Angat Buhay Dormitory provides safe, secure, and supportive housing designed to help students succeed. By removing the daily burdens of long commutes and external distractions, the program gives students the space and stability needed to focus fully on their studies.", "More than just a place to stay, the dormitory is a community built for holistic growth. Students are equipped to finish their education, launch fulfilling careers, and become compassionate leaders who create lasting change in society through three core pillars:", {"list": [{"lead": "A Focused Environment", "text": "Safe, secure residency that eliminates long daily commutes and minimizes distractions so students can prioritize their academics."}, {"lead": "Holistic Support", "text": "Comprehensive guidance, tools, and resources tailored to help students thrive academically, personally, and professionally."}, {"lead": "Purpose-Driven Growth", "text": "Formative activities that cultivate each resident’s full potential—empowering them to graduate, excel in their careers, and give back to their communities."}]}],
+      areas: ["infanta", "castilla", "legazpi", "naga", "calabanga", "labo", "puerto-princesa", "cebu-city"], start: "2023-01-15", end: "2024-03-30", status: "published" },
 
     { id: "iloilo-greenhouses", participation: { status: "waitlist", label: "Waitlist open for 2027 sites", who: "Municipalities with an active nutrition council and land for a 120 m² greenhouse." }, image: "2026/02/AB-Greenhouse-2.jpg", pillar: "health-nutrition-food-security", title: "Hapag ng Ani: Iloilo Greenhouses",
       summary: "Community-owned greenhouse facilities supporting a malnutrition-free Iloilo, turned over in Carles, Cabatuan, Ajuy and Concepcion.",
@@ -269,7 +320,7 @@ window.AB = {
       { name: "Joanne Alvarez Baylon", role: "Trustee", photo: "2024/09/6-300x300.png" },
       { name: "Jose Christopher Belmonte", role: "Trustee", photo: "2024/09/7-300x300.png" },
       { name: "Gabriel De Alban David", role: "Trustee", photo: "2024/09/8-300x300.png" },
-      { name: "Elizabeth Hao Chua Olivan", role: "Trustee", photo: "assets/media/team/elizabeth-olivan.jpg" },
+      { name: "Elizabeth Hao Chua Olivan", role: "Trustee", photo: "assets/media/team/elizabeth-olivan-2026.jpg" },
       { name: "Raphael Martin R. Magno", role: "Executive Director", photo: "2024/09/10-1-300x300.png" }
     ],
     secretariat: [
@@ -281,8 +332,8 @@ window.AB = {
       { name: "Justin Diane Panganiban", role: "Admin and Finance Officer (Donations)", pillar: null, photo: null },
       { name: "Precious V. Cabus", role: "Admin and Finance Officer (Disbursements)", pillar: null, photo: null },
       { name: "Czarina Ignacio", role: "Admin and Finance Associate (Procurement and HR)", pillar: null, photo: null },
-      { name: "Joanne Charina S. Astilla", role: "Program Manager for Education", pillar: "public-education", photo: "2025/06/Jai-Astilla-300x300.png" },
-      { name: "Lila Decena", role: "Program Associate for Education", pillar: "public-education", photo: null },
+      { name: "Joanne Charina S. Astilla", role: "Senior Program Manager for Public Education", pillar: "public-education", photo: "2025/06/Jai-Astilla-300x300.png" },
+      { name: "Lila Yin F. Decena", role: "Program Associate for Education", pillar: "public-education", photo: null },
       { name: "Jasper Ruby Vijar, RMT, MD", role: "Program Manager for Health", pillar: "health-nutrition-food-security", photo: null },
       { name: "Menard Mabutol", role: "Program Manager for Climate Action and Sustainability", pillar: "climate-action-sustainability", photo: "2024/09/19-300x300.png" },
       { name: "Izza Arnaez", role: "Program Manager for Community Engagement and Empowerment", pillar: "community-engagement", photo: null }
@@ -294,7 +345,7 @@ window.AB = {
     { name: "PCNC Accreditation", issuer: "Philippine Council for NGO Certification", detail: "Three-year accreditation affirming compliance with non-profit management standards." },
     { name: "ISO 9001:2015", issuer: "Quality management systems", detail: "Surveillance audit passed; internationally recognized benchmark for quality management." },
     { name: "License to Operate", issuer: "Department of Social Welfare and Development (DSWD)", detail: "Auxiliary Social Welfare and Development Agency." },
-    { name: "Public Solicitation Permit", issuer: "DSWD", detail: "Permit No. DSWD-SB-PSP-S-2025-000049. Valid until 31 December 2026.", placeholder: "validity date" },
+    { name: "Public Solicitation Permit", issuer: "DSWD", detail: "Permit No. DSWD-SB-PSP-S-2026-000106. Valid until 1 May 2027.", logo: "ui/media/logos/dswd.png" },
     { name: "Donee Institution Status", issuer: "Bureau of Internal Revenue", detail: "Donations are tax-deductible." },
     { name: "Member", issuer: "Association of Foundations (AF)", detail: "A network of NGOs developing sustainable community programs." }
   ],
@@ -392,9 +443,8 @@ window.AB = {
 
   /* ---------- Resource ---------- */
   resources: [
+    { title: "Annual Report 2025–2026", type: "Annual report", year: 2026, format: "PDF", file: null, comingSoon: true },
     { title: "Annual Report 2023–2024", type: "Annual report", year: 2024, format: "PDF", size: "1 KB", file: "annual-report-2023-2024.pdf" },
-    { title: "Annual Report 2022–2023", type: "Annual report", year: 2023, format: "PDF", size: "1 KB", file: "annual-report-2022-2023.pdf" },
-    { title: "Angat Kalikasan Toolkit 2024", type: "Toolkit", year: 2024, format: "PDF", size: "1 KB", file: "angat-kalikasan-toolkit-2024.pdf" },
-    { title: "Audited Financial Statements 2024", type: "Transparency", year: 2024, format: "PDF", size: "1 KB", file: "audited-financial-statements-2024.pdf" }
+    { title: "Annual Report 2022–2023", type: "Annual report", year: 2023, format: "PDF", size: "1 KB", file: "annual-report-2022-2023.pdf" }
   ]
 };
