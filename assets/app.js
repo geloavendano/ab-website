@@ -373,7 +373,7 @@
       <div class="wrap hero__inner">
         <div class="hero__copy">
           <h2 class="display" id="stories-hero-title">Bayanihan in action</h2>
-          <p class="lede">Volunteers, partners and communities across the Philippines, in their own words.${PH_TAG}</p>
+          <p class="lede">Volunteers, partners and communities across the Philippines, in their own words.</p>
           <div class="hero__ctas">
             <button class="btn btn--white btn--lg" type="button" data-lightbox-open="montage"><span class="play">${PLAY_ICON}</span>Watch the video</button>
             <a class="btn btn--glass-dark btn--lg" href="#feed">Our stories</a>
