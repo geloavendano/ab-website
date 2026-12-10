@@ -855,10 +855,14 @@ video.media[controls] { object-fit: contain; background: #000; border-radius: va
 .ph.play::after { content: "▶"; position: absolute; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--navy); box-shadow: var(--shadow-1); }
 .card > .ph { border: 0; border-bottom: 1.5px dashed rgba(36, 67, 90, .18); }
 
-/* Issuer logos: certificate cards (About) and trust badges (Donate) */
-.cert-logo { display: flex; align-items: center; justify-content: center; padding: 1.5rem; background: #fff; border-bottom: 1px solid rgba(36, 67, 90, .1); }
-.cert-logo.r-4x3 { aspect-ratio: 4 / 3; }
-.cert-logo img { width: auto; height: auto; max-width: 70%; max-height: 62%; object-fit: contain; }
+/* Issuer logos: certification cards (About) and trust badges (Donate).
+   Certification cards are the same size at every screen width: the logo band has a fixed height
+   (not an aspect ratio, which grew tall when a phone shows one wide column), and every grid row is
+   as tall as the tallest card, so short and long descriptions still line up. */
+.cert-grid { grid-auto-rows: 1fr; }
+@media (min-width: 900px) { .grid.c3.cert-grid { grid-template-columns: repeat(3, 1fr); } }  /* six cards: 3 + 3, never 4 + 2 */
+.cert-logo { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; height: 148px; padding: 1.25rem; background: #fff; border-bottom: 1px solid rgba(36, 67, 90, .1); }
+.cert-logo img { display: block; width: auto; height: auto; max-width: 72%; max-height: 100%; object-fit: contain; }
 .trust-logo { display: block; align-self: flex-start; width: auto; height: 56px; margin-bottom: .35rem; }
 
 /* ---------- About hero: copy at the top, so the film's burned-in subtitles
@@ -973,6 +977,9 @@ ol.steps > li::before {
 .table thead th { font: 600 .75rem/1.3 var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--teal-700); background: rgba(84, 190, 195, .1); }
 .table tbody th { font-family: var(--font-display); font-weight: 600; color: var(--navy); }
 .table .region-row th { background: var(--beige-100); font-size: 1rem; }
+/* Presence: province sub-heading, with its cities and municipalities indented beneath it */
+.table .province-row th { padding-top: .7rem; padding-bottom: .7rem; background: rgba(84, 190, 195, .07); font-size: .9063rem; color: var(--teal-700); }
+@media (min-width: 701px) { #presence-table .place-row > th { padding-left: 2rem; } }
 .table tr:last-child > * { border-bottom: 0; }
 @media (max-width: 700px) {
   .table thead { display: none; }
@@ -1148,6 +1155,8 @@ main [id] { scroll-margin-top: calc(var(--header-h) + 8px); }
 .table-bar p { margin: 0 0 .7rem; }
 #presence-table { overflow: visible; }
 #presence-table thead th { position: sticky; top: calc(var(--header-h) + var(--table-bar-h, 76px)); z-index: 5; background: #EAF6F6; }
+/* A row jumped to from the map lands just under everything that sticks above it. */
+#presence-table tbody tr { scroll-margin-top: calc(var(--header-h) + var(--table-bar-h, 76px) + var(--table-head-h, 0px) + 8px); }
 #presence-table thead th:first-child { border-top-left-radius: var(--r-lg); }
 #presence-table thead th:last-child { border-top-right-radius: var(--r-lg); }
 #presence-table tbody tr:last-child > :first-child { border-bottom-left-radius: var(--r-lg); }

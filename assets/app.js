@@ -703,10 +703,13 @@
     `);
   };
 
-  /** Bucket every tagged area into a "row": its province; NCR cities directly; else region-wide.
-   *  Shared by the Presence table, the Presence map and the homepage map. */
-  function presenceRows() {
+  /** Bucket every tagged area into a "row".
+   *  Default (the maps): its province; NCR cities directly; else region-wide.
+   *  byPlace (the Presence table): the place exactly as tagged, usually a city or municipality.
+   *  Places are always stored at the level they were tagged; only the grouping changes. */
+  function presenceRows(byPlace = false) {
     function rowKey(areaId) {
+      if (byPlace) return areaId;
       const chain = ancestors(areaId);
       const prov = chain.find((a) => a.type === "province");
       if (prov) return prov.id;
@@ -722,34 +725,56 @@
   }
 
   pages.presence = () => {
-    const rows = presenceRows();
+    const rows = presenceRows();          // province level, for the map
+    const places = presenceRows(true);    // city/municipality level, for the table
     const sel = $("#presence-pillar");
     sel.innerHTML = `<option value="">All pillars</option>` + D.pillars.map((p) => `<option value="${p.slug}">${esc(p.name)}</option>`).join("");
 
-    function render() {
-      const f = sel.value;
-      const regions = D.areas.filter((a) => a.type === "region");
-      let provinces = 0;
-      const body = regions.map((reg) => {
-        const rs = Object.values(rows).filter((r) => r.area && regionOf(r.area.id).id === reg.id && (!f || r.pillars.has(f)))
-          .sort((a, b) => (a.area.type === "region") - (b.area.type === "region") || a.area.name.localeCompare(b.area.name));
-        if (!rs.length) return "";
-        provinces += rs.filter((r) => r.area.type !== "region").length;
-        return `<tr class="region-row"><th colspan="4" scope="colgroup">${esc(reg.name)}</th></tr>` + rs.map((r) => `<tr id="${r.area.id}">
-          <th scope="row">${r.area.type === "region" ? "Region-wide" : esc(r.area.name)}</th>
+    const provinceOf = (id) => ancestors(id).find((a) => a.type === "province") || null;
+    const byName = (a, b) => a.area.name.localeCompare(b.area.name);
+    const cells = (r) => `
           <td data-label="Pillars"><div class="chips">${[...r.pillars].map((p) => `<a class="chip" href="pillar.html?p=${p}">${esc(pillarBy(p).name)}</a>`).join("")}</div></td>
           <td data-label="Projects">${[...r.projects].map((id) => `<a href="project.html?id=${id}">${esc(projectBy(id).title)}</a>`).join("<br>") || "—"}</td>
-          <td data-label="Volunteer organizations">${[...r.orgs].map(esc).join("<br>") || "—"}</td>
-        </tr>`).join("");
+          <td data-label="Volunteer organizations">${[...r.orgs].map(esc).join("<br>") || "—"}</td>`;
+
+    // Region → province → city/municipality. Rows share a data-group (the province, or the region
+    // for NCR cities and region-wide work) so the map can light up a whole province's block.
+    function render() {
+      const f = sel.value;
+      let count = 0;
+      const body = D.areas.filter((a) => a.type === "region").map((reg) => {
+        const rs = Object.values(places).filter((r) => r.area && regionOf(r.area.id).id === reg.id && (!f || r.pillars.has(f)));
+        if (!rs.length) return "";
+        const provs = {}, loose = [], wide = [];
+        rs.forEach((r) => {
+          if (r.area.type === "region") return wide.push(r);
+          if (r.area.city) return loose.push(r);  // e.g. Isabela City: its own map shape, but a city
+          const prov = provinceOf(r.area.id);
+          prov ? (provs[prov.id] ||= { prov, rows: [] }).rows.push(r) : loose.push(r);
+        });
+        count += rs.filter((r) => r.area.type === "city" || r.area.type === "municipality" || r.area.city).length;
+        const placeRow = (r, group) => r.area.type === "province" && !r.area.city
+          ? `<tr class="place-row" data-group="${group}"><th scope="row">Province-wide</th>${cells(r)}</tr>`
+          : `<tr class="place-row" id="${r.area.id}" data-group="${group}"><th scope="row">${esc(r.area.name)}</th>${cells(r)}</tr>`;
+        return `<tr class="region-row"><th colspan="4" scope="colgroup">${esc(reg.name)}</th></tr>`
+          + loose.sort(byName).map((r) => placeRow(r, reg.id)).join("")
+          + Object.values(provs).sort((a, b) => a.prov.name.localeCompare(b.prov.name)).map(({ prov, rows: pr }) =>
+              `<tr class="province-row" id="${prov.id}" data-group="${prov.id}"><th colspan="4" scope="colgroup">${esc(prov.name)}</th></tr>`
+              + pr.sort((a, b) => (b.area.type === "province") - (a.area.type === "province") || byName(a, b)).map((r) => placeRow(r, prov.id)).join("")).join("")
+          + wide.map((r) => `<tr class="place-row" data-group="${reg.id}"><th scope="row">Region-wide</th>${cells(r)}</tr>`).join("");
       }).join("");
       $("#presence-table tbody").innerHTML = body || `<tr><td colspan="4">No areas for this pillar yet.</td></tr>`;
-      $("#presence-count").textContent = `${provinces} provinces and cities listed`;
+      $("#presence-count").textContent = `${count} ${count === 1 ? "city or municipality" : "cities and municipalities"} listed`;
       map && map.update(f);
     }
     const map = presenceMap({ host: $("#ph-map"), card: $("#map-card"), rows, onPresencePage: true });
-    // The table's header row sticks just below the sticky filter bar, so it needs the bar's height.
-    const bar = $("#presence-bar");
-    const barHeight = () => document.documentElement.style.setProperty("--table-bar-h", bar.offsetHeight + "px");
+    // The table's header row sticks just below the sticky filter bar, so it needs the bar's height;
+    // rows scrolled into view must clear the site header, the bar and the header row (hidden on phones, so 0).
+    const bar = $("#presence-bar"), head = $("#presence-table thead");
+    const barHeight = () => {
+      document.documentElement.style.setProperty("--table-bar-h", bar.offsetHeight + "px");
+      document.documentElement.style.setProperty("--table-head-h", head.offsetHeight + "px");
+    };
     barHeight(); addEventListener("resize", barHeight);
     sel.addEventListener("change", render);
     render();
@@ -759,10 +784,12 @@
     if (target && target.matches("#presence-table tr")) flashRow(target);
   };
 
+  /** Scroll to a table row and flash it with the rest of its group (a province's header and its places). */
   function flashRow(tr) {
-    tr.scrollIntoView({ behavior: "smooth", block: "center" });
-    tr.classList.add("is-flash");
-    setTimeout(() => tr.classList.toggle("is-flash", false), 1600);
+    const group = tr.dataset.group ? $$(`#presence-table tr[data-group="${tr.dataset.group}"]`) : [tr];
+    tr.scrollIntoView({ behavior: "smooth", block: "start" });  // scroll-margin-top keeps it below the sticky header, bar and header row
+    group.forEach((row) => row.classList.add("is-flash"));
+    setTimeout(() => group.forEach((row) => row.classList.toggle("is-flash", false)), 1600);
   }
 
   /* Province map (Presence hero and homepage panel). Shapes come from
@@ -877,7 +904,8 @@
     </div>`).join(""));
     fill("trustees", D.team.trustees.map(person).join(""));
     fill("secretariat", D.team.secretariat.map(person).join(""));
-    fill("certs", D.certifications.map((c) => `<div class="card">${c.logo ? `<div class="cert-logo r-4x3"><img src="${esc(c.logo)}" alt="${esc(c.issuer)} logo" loading="lazy" decoding="async"></div>` : ph("certificate / logo", "r-4x3")}<div class="body"><h3>${esc(c.name)}</h3><p class="sub">${esc(c.issuer)}</p><p class="small muted" style="margin:0">${esc(c.detail)}${c.placeholder ? PH_TAG : ""}</p></div></div>`).join(""));
+    // Each certification shows its issuer's logo (Angat Buhay, Dec 2026), not the certificate itself.
+    fill("certs", D.certifications.map((c) => `<div class="card cert-card">${c.logo ? `<div class="cert-logo"><img src="${esc(c.logo)}" alt="${esc(c.logoAlt || c.issuer + " logo")}" loading="lazy" decoding="async"></div>` : ph("logo", "cert-logo")}<div class="body"><h3>${esc(c.name)}</h3><p class="sub">${esc(c.issuer)}</p><p class="small muted" style="margin:0">${esc(c.detail)}${c.placeholder ? PH_TAG : ""}</p></div></div>`).join(""));
   };
 
 const ACCOUNT_PLACEHOLDER = { "BDO": "0000 000 0000", "BPI": "0000-0000-00", "BPI (USD)": "0000 0000 00" };

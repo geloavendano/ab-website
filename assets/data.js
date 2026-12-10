@@ -159,7 +159,7 @@ window.AB = {
     { id: "davao-del-sur", name: "Davao del Sur", type: "province", psgc: 1102400000, parent: "r11" },
 
     { id: "r9", name: "Zamboanga Peninsula (Region IX)", type: "region", psgc: 900000000, parent: null },
-    { id: "isabela-city", name: "Isabela City, Basilan", type: "province", psgc: 990100000, parent: "r9" },
+    { id: "isabela-city", name: "Isabela City, Basilan", type: "province", city: true, psgc: 990100000, parent: "r9" },  // a city the PSA maps as its own province-level unit: one map shape, a city row in the table
 
     { id: "r12", name: "SOCCSKSARGEN (Region XII)", type: "region", psgc: 1200000000, parent: null },
     { id: "south-cotabato", name: "South Cotabato", type: "province", psgc: 1206300000, parent: "r12" },
@@ -173,7 +173,7 @@ window.AB = {
   /* ---------- Project (implementation dates ≠ publish dates) ---------- */
   projects: [
     { id: "bayan-ko-titser-ko", participation: { status: "open", label: "Accepting new partner schools for SY 2027–2028", who: "Public elementary schools and LGUs with Grade 1–3 learners reading below grade level." }, image: "ui/media/projects/bayan-ko-titser-ko.jpg", pillar: "public-education", title: "Bayan Ko, Titser Ko",
-      summary: "Literacy and numeracy program for struggling early-grade learners, delivered by trained volunteer tutors",
+      summary: "A community-led literacy intervention for struggling readers in the early-grades.",
       description: ["Bayan Ko, Titser Ko (BKTK) is a 3-to-6-month Filipino literacy program dedicated to empowering beginning and struggling readers in the early grades. By combining structured after-school tutoring with active family and community involvement, the program builds a strong foundation for lifelong reading and academic success.", {"h": "How It Works"}, {"list": [{"lead": "Volunteer Training", "text": "Before facilitating sessions, volunteer literacy tutors from partner Higher Education Institutions (HEIs) and community organizations undergo specialized training. This equips them with effective assessment and reading intervention strategies."}, {"lead": "Learner Assessment", "text": "Learners are assessed before and after the program across multiple literacy domains to identify specific reading and writing gaps, tailor learning plans, and measure progress over the 3-to-6-month period."}, {"lead": "Literacy Intervention Sessions (Tutoring)", "text": "Participating learners attend regular 1-to-1.5-hour after-school tutoring sessions delivered by trained volunteer tutors from partner Higher Education Institutions."}]}],
       areas: ["manila", "quezon-city", "pasig", "muntinlupa", "taytay", "san-mateo", "pililla", "silang", "dasmarinas", "calamba", "bulakan", "naga", "tabaco", "nabua", "himamaylan", "general-santos"], start: "2022-09-01", end: null, status: "published" },
     { id: "early-learning-spaces", participation: { status: "open", label: "Accepting proposals from barangays", who: "Barangays with no Child Development Center or one housed in a temporary space." }, image: "ui/media/projects/early-learning-spaces.jpg", pillar: "public-education", title: "Classrooms for Early-Grade Learners",
@@ -342,12 +342,12 @@ window.AB = {
 
   /* ---------- Certification ---------- */
   certifications: [
-    { name: "PCNC Accreditation", issuer: "Philippine Council for NGO Certification", detail: "Three-year accreditation affirming compliance with non-profit management standards." },
-    { name: "ISO 9001:2015", issuer: "Quality management systems", detail: "Surveillance audit passed; internationally recognized benchmark for quality management." },
-    { name: "License to Operate", issuer: "Department of Social Welfare and Development (DSWD)", detail: "Auxiliary Social Welfare and Development Agency." },
+    { name: "PCNC Accreditation", issuer: "Philippine Council for NGO Certification", detail: "Three-year accreditation affirming compliance with non-profit management standards.", logo: "ui/media/logos/pcnc.png" },
+    { name: "ISO 9001:2015", issuer: "Quality management systems", detail: "Surveillance audit passed; internationally recognized benchmark for quality management.", logo: "ui/media/logos/tuv-rheinland.png", logoAlt: "TÜV Rheinland Certified mark" },
+    { name: "License to Operate", issuer: "Department of Social Welfare and Development (DSWD)", detail: "Auxiliary Social Welfare and Development Agency.", logo: "ui/media/logos/dswd.png" },
     { name: "Public Solicitation Permit", issuer: "DSWD", detail: "Permit No. DSWD-SB-PSP-S-2026-000106. Valid until 1 May 2027.", logo: "ui/media/logos/dswd.png" },
-    { name: "Donee Institution Status", issuer: "Bureau of Internal Revenue", detail: "Donations are tax-deductible." },
-    { name: "Member", issuer: "Association of Foundations (AF)", detail: "A network of NGOs developing sustainable community programs." }
+    { name: "Donee Institution Status", issuer: "Bureau of Internal Revenue", detail: "Donations are tax-deductible.", logo: "ui/media/logos/bir.png" },
+    { name: "Member", issuer: "Association of Foundations (AF)", detail: "A network of NGOs developing sustainable community programs.", logo: "ui/media/logos/af.png" }
   ],
 
   /* ---------- Promo (bottom sheet) ----------
