@@ -640,16 +640,13 @@
     const STATUS = { open: "Accepting", waitlist: "Waitlist / upcoming call", closed: "Not accepting now" };
     // Contact for every project: the Deputy Executive Director for Programs and Operations (Rhyn), per Angat Buhay.
     const lead = D.team.secretariat.find((m) => /Deputy Executive Director for Programs/.test(m.role));
-    const subject = `Partnership inquiry: ${pr.title}`;
-    const body = `Project: ${pr.title}\nOrganization / LGU:\nProvince and city/municipality:\nContact person, role and mobile number:\nWhat you would like to achieve:\nPreferred start (month/year):\n`;
+    const subject = part.mailSubject || `Partnership inquiry: ${pr.title}`;
+    const body = part.mailBody || `Project: ${pr.title}\nOrganization / LGU:\nProvince and city/municipality:\nContact person, role and mobile number:\nWhat you would like to achieve:\nPreferred start (month/year):\n`;
     const mail = `mailto:${D.org.partnershipsEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    return `<section class="section" id="participate">
-      <h2>Bring this project to your community${PH_TAG}</h2>
-      <dl class="kv">
-        <dt>Availability</dt><dd><span class="status ${part.status === "open" ? "published" : part.status === "waitlist" ? "scheduled" : "draft"}">${STATUS[part.status]}</span> ${esc(part.label)}</dd>
-        <dt>Who can apply</dt><dd>${esc(part.who)}</dd>
-      </dl>
-      <div class="grid c2" style="margin-top:24px">
+    // A project can bring its own heading and joining steps (e.g. ABVN); the rest use the generic partner steps.
+    const howTo = part.steps
+      ? `<div style="margin-top:24px"><h3>${esc(part.stepsTitle || "How to join")}</h3><ol class="steps">${part.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol></div>`
+      : `<div class="grid c2" style="margin-top:24px">
         <div><h3>What partners provide</h3><ul>
           <li>A letter of intent from the LGU, school head or organization lead</li>
           <li>A local coordinator who meets with our team monthly</li>
@@ -660,13 +657,20 @@
           <li>Our partnerships team replies within <b>5 working days</b>.</li>
           <li>Scoping call and, if needed, a site visit.</li>
           <li>Partnership formalization agreement, then implementation and reporting.</li></ol></div>
-      </div>
+      </div>`;
+    return `<section class="section" id="participate">
+      <h2>${part.heading ? esc(part.heading) : `Bring this project to your community${PH_TAG}`}</h2>
+      <dl class="kv">
+        <dt>Availability</dt><dd><span class="status ${part.status === "open" ? "published" : part.status === "waitlist" ? "scheduled" : "draft"}">${STATUS[part.status]}</span> ${esc(part.label)}</dd>
+        <dt>Who can apply</dt><dd>${esc(part.who)}</dd>
+      </dl>
+      ${howTo}
       <div class="card contact-card">
         ${lead ? `<div style="width:64px;flex:none">${lead.photo ? img(lead.photo, "", "round")
           : `<span class="avatar" role="img" aria-label="Photo to follow">${esc(initials(lead.name))}</span>`}</div>` : ""}
         <div><span class="contact-card__label">Responsible contact</span>
           <b class="contact-card__name">${lead ? esc(lead.name) : "Partnerships team"}</b><div class="small muted">${lead ? esc(lead.role) : ""} · <a href="mailto:${D.org.partnershipsEmail}">${D.org.partnershipsEmail}</a></div></div>
-        <a class="btn solid" href="${mail}">${part.status === "closed" ? "Ask about similar programs" : "Inquire about this project"}</a>
+        <a class="btn solid" href="${mail}">${part.button || (part.status === "closed" ? "Ask about similar programs" : "Inquire about this project")}</a>
       </div>
       <div class="note">Availability, eligibility and contact are CMS fields on each project, so LGUs can see whether they can join before writing in. The contact for every project is Rhyn Esolana, Deputy Executive Director for Programs and Operations, from the Team collection.</div>
     </section>`;
@@ -692,13 +696,13 @@
            dates, areas and partners stay in the data for the map and a later round. -->
       ${img(pr.image, "", "r-16x9", "project photo / gallery")}
       <div class="article" style="margin:32px 0 0;max-width:720px">
-        <h2 id="about-project">About the project</h2>
+        <h2 id="about-project">${esc(pr.aboutTitle || "About the project")}</h2>
         ${pr.description ? pr.description.map(descBlock).join("")
           : `<p>This section explains the need the project responds to, how Angat Buhay and its partners deliver it, and who benefits. It will be written with the program team.${PH_TAG}</p>`}
         <!-- No Results section: a project's results are told through its stories (below). -->
       </div>
       ${participateSection(pr, p)}
-      <section class="section" id="project-stories"><div class="section-head"><h2>Stories from this project</h2></div>
+      <section class="section" id="project-stories"><div class="section-head"><h2>${esc(pr.storiesTitle || "Stories from this project")}</h2></div>
         <div class="grid c3">${stories.map(storyCard).join("") || `<p class="muted">No stories yet.</p>`}</div></section>
     `);
   };
@@ -1033,7 +1037,7 @@ const ACCOUNT_PLACEHOLDER = { "BDO": "0000 000 0000", "BPI": "0000-0000-00", "BP
 
   pages.sitemap = () => {
     fill("sitemap-pillars", D.pillars.map((p) => `<li><a href="pillar.html?p=${p.slug}">${esc(p.name)}</a></li>`).join(""));
-    fill("sitemap-projects", D.projects.map((p) => `<li><a href="project.html?id=${p.id}">${esc(p.title)}</a> <span class="muted small">(${esc(pillarBy(p.pillar).name)})</span></li>`).join(""));
+    fill("sitemap-projects", D.projects.filter((p) => p.status === "published").map((p) => `<li><a href="project.html?id=${p.id}">${esc(p.title)}</a> <span class="muted small">(${esc(pillarBy(p.pillar).name)})</span></li>`).join(""));
   };
 
   pages.placeholder = () => {
