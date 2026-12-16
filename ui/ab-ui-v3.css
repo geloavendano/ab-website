@@ -668,6 +668,7 @@ a.card:hover .card__media img { transform: scale(1.04); }
 .involve-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; }
 .involve-grid .card:not(.card--attention) .card__body { padding: clamp(1.5rem, 3vw, 2.1rem); gap: .7rem; }
 .involve-grid p { margin: 0; color: var(--text-muted); }
+.involve-grid.link-cards { grid-template-columns: minmax(0, 460px); margin-top: 1.75rem; }
 .event { margin-top: .5rem; padding: .9rem 1rem; border-radius: var(--r-md); background: var(--beige-100); }
 .event:empty { display: none; }
 .event b { display: block; font-family: var(--font-display); color: var(--navy); }
@@ -1285,5 +1286,7 @@ body.show-notes .note { display: block; }
 
 /* Donate: QR codes sit on white with a hairline so their quiet zone reads on paper. */
 .panel .qr { display: block; width: 220px; height: 220px; padding: 6px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); margin: .5rem 0 .25rem; }
+.panel .qr--pending { background: var(--paper-2, #f3efe6); }
+.panel .qr-payee { margin: .5rem 0 .25rem; font-size: .95rem; }
 /* Fundraiser page: the run film fills the column. */
 .run-film { width: 100%; height: auto; background: #000; border-radius: var(--r-lg); }

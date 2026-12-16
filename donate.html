@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
+  <!-- Images on this page may only come from this site (or the verified QR's blob: URL), so an injected
+       remote image can't pose as the donation QR. -->
+  <meta http-equiv="Content-Security-Policy" content="img-src 'self' blob: data:; object-src 'none'; base-uri 'self'">
   <title>Donate · Angat Buhay</title>
   <link rel="icon" href="assets/media/favicon-32.png" sizes="32x32">
   <link rel="icon" href="assets/media/favicon-192.png" sizes="192x192">
@@ -31,7 +34,7 @@
       <h2 id="channels">Choose how to donate</h2>
       <div class="tabs" role="tablist" aria-label="Donation channels" id="donate-tabs"></div>
       <div id="donate-panels"></div>
-      <div class="note">One click from the homepage straight to channels. The current site adds an extra page and choice first (audit finding). Account numbers are edited in the CMS (Donation Channels), so they're never hard-coded in a page. GCash and PalawanPay show a QR code with a download link, so donors on the same phone can save it and upload it in the app. Every channel ends with the same step, emailing the proof of transfer, so it's added once for all of them.</div>
+      <div class="note">One click from the homepage straight to channels. The current site adds an extra page and choice first (audit finding). Account numbers are edited in the CMS (Donation Channels), so they're never hard-coded in a page. GCash, PalawanPay and bank transfer show Angat Buhay's QR Ph code with a download link, so donors on the same phone can save it and upload it in the app. The page checks the QR file against a fingerprint stored in the CMS before showing it, shows the recipient name donors should see in their app, and won't load images from other sites, so a swapped QR isn't shown. Every channel ends with the same step, emailing the proof of transfer, so it's added once for all of them.</div>
     </div>
   </section>
 
@@ -42,9 +45,9 @@
         <ol class="steps">
           <li>Send proof to <a href="mailto:donations@angatbuhay.ph"><b>donations@angatbuhay.ph</b></a> with your full name, address, and tax identification number (TIN).</li>
           <li>We will send a donation receipt / acknowledgement receipt within <b>5 working days</b>.</li>
-          <li>Need a BIR Certificate of Donation (Form 2322) for tax deduction? Mention it in the same email and we'll send it with your receipt. <span class="sample-tag">PLACEHOLDER</span></li>
+          <li>Need a BIR Certificate of Donation (Form 2322) for tax deduction? Mention it in the same email and we'll send it with your receipt.</li>
         </ol>
-        <div class="note">Steps 1 and 2 are Angat Buhay's wording. The BIR certificate step is still a placeholder: confirm whether it stays.</div>
+        <div class="note">Steps 1 and 2 are Angat Buhay's wording. The BIR certificate step is kept (Angat Buhay, Dec 2026).</div>
       </div>
       <div id="other-ways-to-give">
         <h2>Other ways to give</h2>

@@ -13,6 +13,20 @@
  * Instagram's official embed.
  * Photo-to-project pairings are a best guess from filenames — confirm with comms.
  */
+/* Angat Buhay's one QR Ph code (GCash, PalawanPay and bank apps all scan it).
+ * Guards against a swapped QR, since a fake code on a donate page is a known fraud:
+ *   sha256  the exact bytes of the official file. The page hashes the file before showing it
+ *           and shows nothing if it doesn't match (app.js, verifiedQr). Replacing the QR means
+ *           replacing this hash too, which a reviewer sees in the CMS change history.
+ *   payee   the recipient name inside the code, printed under it so donors can check that
+ *           their app shows the same name before they pay.
+ * Decoded payload: merchant "Angat Pinas Inc", Quezon City, QR Ph P2M via GCash (G-Xchange). */
+const QR_PH = {
+  src: "ui/media/donate/gcash-qr.png", size: "PNG, 166 KB",
+  sha256: "0ef16b56a5cd8c28cc292da81cfa89362934d3804bbe8d37dc93fa7524569a36",
+  payee: "Angat Pinas Inc"
+};
+
 window.AB = {
 
   media: {
@@ -222,7 +236,12 @@ window.AB = {
       summary: "Training Sangguniang Kabataan members in environmental governance, leadership and sustainability.",
       areas: ["iloilo", "davao-del-sur"], start: "2024-03-01", end: "2024-11-30", status: "published" },
 
-    { id: "abvn", participation: { status: "open", label: "Accepting new member organizations", who: "Registered or community-based volunteer groups and civil society organizations.",
+    { id: "abvn",
+      // Link cards under "About the project", styled like the Donate / Volunteer cards (Angat Buhay, Dec 2026).
+      links: [{ href: "https://angatbuhay.ph/abvn", title: "ABVN Portal", icon: "speech",
+        text: "Already a member, or invited to apply? Sign in to the ABVN Portal to complete your application and keep your organization's profile up to date.",
+        label: "Go to the ABVN Portal" }],
+      participation: { status: "open", label: "Accepting new member organizations", who: "Registered or community-based volunteer groups and civil society organizations.",
         // ABVN replaces the generic "What partners provide / How to apply" with its own joining steps (review doc, Dec 2026).
         heading: "Be part of the Angat Bayanihan Volunteer Network!", stepsTitle: "How to join the Angat Bayanihan Volunteer Network", steps: ["Use the button below to email Angat Buhay. Express your organization’s interest in joining ABVN and attach one recommendation letter.", "Angat Buhay will review your submission and let you know the next steps.", "Once invited, complete your organization’s application through the ABVN Portal and submit any additional documents or revisions requested."],
         mailSubject: "ABVN membership: expression of interest", mailBody: "Organization name:\nWhere you operate (city/municipality, province):\nBrief description of your work:\nLinks to your website or social media:\nContact person, role and mobile number:\n\nAttached: one recommendation letter\n", button: "Email your interest" },
@@ -461,18 +480,22 @@ window.AB = {
   ],
 
   /* ---------- DonationChannel (account numbers managed in CMS) ---------- */
+  // QR_PH (top of this file) is shared by every channel that scans it.
   donationChannels: [
     // qr: { src, alt } shows a QR code above the steps (with a download link); { placeholder: true } shows a stand-in.
     { id: "gcash", name: "GCash", currency: "PHP",
-      qr: { src: "ui/media/donate/gcash-qr.png", alt: "Angat Buhay's GCash QR code (QR Ph)", size: "PNG, 166 KB" },
+      qr: { ...QR_PH, alt: "Angat Buhay's GCash QR code (QR Ph)" },
       steps: ["Open the GCash app and log in.", "Tap “Pay QR”, then scan or upload the QR code above.", "Enter the amount and confirm.", "Keep the confirmation for your records."] },
     { id: "gbayanihan", name: "GBayanihan", currency: "PHP",
       steps: ["Open the GCash app and tap View All.", "Scroll down and tap GBayanihan.", "Choose a cause and select Angat Pinas Inc.", "Enter your donation amount and tap Give Support to complete the transfer."] },
     { id: "palawanpay", name: "PalawanPay", currency: "PHP",
       // Same QR Ph code as GCash: QR Ph is interoperable, so PalawanPay scans it too (per Angat Buhay).
-      qr: { src: "ui/media/donate/gcash-qr.png", alt: "Angat Buhay's QR Ph code for PalawanPay", size: "PNG, 166 KB" },
+      qr: { ...QR_PH, alt: "Angat Buhay's QR Ph code for PalawanPay" },
       steps: ["Open the PalawanPay app and log in to your account.", "Tap the QR / Scan option on the app.", "Scan Angat Buhay's official QR code above.", "Verify the recipient's name and enter your donation amount.", "Review the details and confirm the transaction."] },
     { id: "bank", name: "Bank transfer (BDO / BPI)", currency: "PHP",
+      // The same QR Ph code: bank apps that support QR Ph can scan it (Angat Buhay, Dec 2026).
+      qr: { ...QR_PH, alt: "Angat Buhay's QR Ph code for bank apps", app: "your bank's",
+        caption: "Most Philippine bank apps can scan QR Ph codes. You can also transfer to the accounts below." },
       accounts: [["BDO", "Angat Pinas Inc.", "00 277 801 6986"], ["BPI", "Angat Pinas, Inc.", "0011-1921-65"]], // from Angat Buhay's channels graphic
       steps: ["Log in to your bank's app or online banking.", "Choose “Send money” / “Transfer to another account”.", "Enter the account details above and the amount.", "Review, confirm, and keep the confirmation."] },
     { id: "bpi-usd", name: "BPI USD / International wire", currency: "USD",

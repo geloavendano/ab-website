@@ -145,6 +145,7 @@
   /** variant: "" (grid card), "is-feature" (large, rough-cropped photo) or "is-row" (compact, photo left). */
   function storyCard(s, variant = "") {
     if (typeof variant !== "string") variant = ""; // called via .map(storyCard), which passes the index
+    // No body text on story cards (Angat Buhay, Dec 2026); only the homepage's large featured card keeps its subheading.
     const p = pillarBy(s.pillar);
     const media = s.format === "video"
       ? (s.image ? `<div class="video-thumb">${img(s.image, "")}</div>` : s.videoUrl ? videoFrame(s.videoUrl)
@@ -155,7 +156,7 @@
       <div class="card__body body">
         <div class="tags">${p ? `<span class="tag">${esc(p.name)}</span>` : ""}<span class="tag tag--format">${FORMAT_LABEL[s.format]}</span></div>
         <h3 class="h3 card__title"><a class="stretched" href="story.html?s=${esc(s.slug)}"><span class="title-ink">${esc(s.title)}${HOVER_LINE}</span></a>${sampleTag(s)}</h3>
-        <p class="sub">${esc(s.subheading)}</p>
+        ${variant === "is-feature" ? `<p class="sub">${esc(s.subheading)}</p>` : ""}
         <div class="meta">${s.areas.length ? esc(s.areas.map(areaLabel).slice(0, 2).join("; ")) + " · " : ""}${fmtDate(s.publishedAt)}</div>
       </div>
     </article>`;
@@ -634,6 +635,8 @@
   };
 
   /** Community / LGU journey: can we take part, what's needed, who do we talk to. */
+  // "Availability" and "Who can apply" are hidden until programs confirm them (Angat Buhay, Dec 2026); the data stays.
+  const SHOW_AVAILABILITY = false;
   function participateSection(pr, p) {
     const part = pr.participation;
     if (!part) return "";
@@ -659,11 +662,11 @@
           <li>Partnership formalization agreement, then implementation and reporting.</li></ol></div>
       </div>`;
     return `<section class="section" id="participate">
-      <h2>${part.heading ? esc(part.heading) : `Bring this project to your community${PH_TAG}`}</h2>
-      <dl class="kv">
+      <h2>${part.heading ? esc(part.heading) : "Bring this project to your community"}</h2>
+      ${SHOW_AVAILABILITY ? `<dl class="kv">
         <dt>Availability</dt><dd><span class="status ${part.status === "open" ? "published" : part.status === "waitlist" ? "scheduled" : "draft"}">${STATUS[part.status]}</span> ${esc(part.label)}</dd>
         <dt>Who can apply</dt><dd>${esc(part.who)}</dd>
-      </dl>
+      </dl>` : ""}
       ${howTo}
       <div class="card contact-card">
         ${lead ? `<div style="width:64px;flex:none">${lead.photo ? img(lead.photo, "", "round")
@@ -672,7 +675,7 @@
           <b class="contact-card__name">${lead ? esc(lead.name) : "Partnerships team"}</b><div class="small muted">${lead ? esc(lead.role) : ""} · <a href="mailto:${D.org.partnershipsEmail}">${D.org.partnershipsEmail}</a></div></div>
         <a class="btn solid" href="${mail}">${part.button || (part.status === "closed" ? "Ask about similar programs" : "Inquire about this project")}</a>
       </div>
-      <div class="note">Availability, eligibility and contact are CMS fields on each project, so LGUs can see whether they can join before writing in. The contact for every project is Rhyn Esolana, Deputy Executive Director for Programs and Operations, from the Team collection.</div>
+      <div class="note">Availability and who can apply are hidden for now (Angat Buhay, Dec 2026). They stay as CMS fields on each project, so they can be turned back on once each program confirms them. The contact for every project is Rhyn Esolana, Deputy Executive Director for Programs and Operations, from the Team collection.</div>
     </section>`;
   }
 
@@ -682,6 +685,19 @@
     : b.h ? `<h3>${esc(b.h)}</h3>`
     : b.list ? `<ul>${b.list.map((i) => `<li>${typeof i === "string" ? esc(i) : `<strong>${esc(i.lead)}:</strong> ${esc(i.text)}`}</li>`).join("")}</ul>`
     : "";
+
+  /** A link card like the pillar page's Volunteer card; external links open in a new tab. */
+  const linkCard = (l) => {
+    const ext = /^https?:/.test(l.href);
+    return `<a class="card" href="${esc(l.href)}"${ext ? ` target="_blank" rel="noopener"` : ""}>
+      <div class="card__body">
+        ${l.icon ? `<svg class="doodle card__icon c-teal" viewBox="0 0 160 120" aria-hidden="true"><use href="#d-${esc(l.icon)}"/></svg>` : ""}
+        <h3 class="h3 card__title" style="--pillar:var(--teal-500)">${esc(l.title)}<svg class="doodle draw-on-hover" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><use href="#d-underline-single"/></svg></h3>
+        <p>${esc(l.text)}</p>
+        <span class="link-doodle" style="margin-top:auto">${esc(l.label)} <span class="arrow" aria-hidden="true">${ext ? "↗" : "→"}</span>${ext ? `<span class="visually-hidden"> (opens in a new tab)</span>` : ""}</span>
+      </div>
+    </a>`;
+  };
 
   pages.project = () => {
     const pr = projectBy(param("id")) || D.projects[0];
@@ -699,6 +715,7 @@
         <h2 id="about-project">${esc(pr.aboutTitle || "About the project")}</h2>
         ${pr.description ? pr.description.map(descBlock).join("")
           : `<p>This section explains the need the project responds to, how Angat Buhay and its partners deliver it, and who benefits. It will be written with the program team.${PH_TAG}</p>`}
+        ${(pr.links || []).length ? `<div class="involve-grid link-cards">${pr.links.map(linkCard).join("")}</div>` : ""}
         <!-- No Results section: a project's results are told through its stories (below). -->
       </div>
       ${participateSection(pr, p)}
@@ -919,20 +936,47 @@ const ACCOUNT_PLACEHOLDER = { "BDO": "0000 000 0000", "BPI": "0000-0000-00", "BP
   // Last step on every channel (per Angat Buhay), kept here so the CMS steps don't repeat it.
   const PROOF_STEP = `Email the proof of transfer to <a href="mailto:donations@angatbuhay.ph">donations@angatbuhay.ph</a>.`;
 
+  /** Fetch a QR image, check its SHA-256 against the hash pinned in data.js, and resolve to a
+   *  blob: URL of those same bytes, so the image shown is exactly the one checked (no second fetch
+   *  that could differ). Any failure rejects, and the page shows no QR: a missing QR is safe, a
+   *  swapped one is not. crypto.subtle needs HTTPS (or localhost), so plain HTTP also fails safe. */
+  const qrChecks = {};
+  function verifiedQr(q) {
+    return (qrChecks[q.src] ||= fetch(q.src, { cache: "no-store" })
+      .then((r) => { if (!r.ok) throw new Error("QR fetch " + r.status); return r.arrayBuffer(); })
+      .then(async (buf) => {
+        const hash = await crypto.subtle.digest("SHA-256", buf);
+        const hex = [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, "0")).join("");
+        if (hex !== q.sha256) throw new Error("QR hash mismatch");
+        return URL.createObjectURL(new Blob([buf], { type: "image/png" }));
+      }));
+  }
+
   pages.donate = () => {
     const ch = D.donationChannels;
     fill("donate-tabs", ch.map((c, i) => `<button role="tab" id="tab-${c.id}" aria-controls="panel-${c.id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${esc(c.name)}</button>`).join(""));
     fill("donate-panels", ch.map((c, i) => `<div class="panel" role="tabpanel" id="panel-${c.id}" aria-labelledby="tab-${c.id}" ${i ? "hidden" : ""}>
       <h3>${esc(c.name)} <span class="chip">${esc(c.currency)}</span></h3>
       ${!c.qr ? "" : c.qr.src
-        ? `<img class="qr" src="${esc(c.qr.src)}" alt="${esc(c.qr.alt)}" width="220" height="220">
-          <p class="small"><a href="${esc(c.qr.src)}" download="angat-buhay-${esc(c.id)}-qr.png">Download QR image</a> (${esc(c.qr.size)}). On a phone, save it, then choose “Upload QR” in the ${esc(c.name)} app.</p>`
+        ? `<div class="qr-block" data-qr-for="${esc(c.id)}"><div class="qr qr--pending" role="img" aria-label="Checking the QR code"></div></div>`
         : `<img class="qr" src="assets/media/gcash-qr-placeholder.svg" alt="${esc(c.qr.alt)}" width="220" height="220"><p class="small">QR code to follow.${PH_TAG}</p>`}
       ${(c.accounts || []).map(([bank, name, number]) => `<dl class="kv"><dt>Bank</dt><dd>${esc(bank)}</dd><dt>Account name</dt><dd>${esc(name)}</dd><dt>Account number</dt><dd>${number ? copyable(number) : copyable(ACCOUNT_PLACEHOLDER[bank] || "0000 0000 00", true)}</dd>${c.swift ? `<dt>SWIFT</dt><dd>${c.swift}</dd><dt>Bank address</dt><dd>Makati City, Philippines</dd>` : ""}</dl>`).join("")}
       ${c.link ? `<p><a class="btn btn--primary" href="${esc(c.link.href)}" target="_blank" rel="noopener">${esc(c.link.label)} <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>` : ""}
       <h4>How to donate${c.placeholder ? PH_TAG : ""}</h4>
       <ol class="steps">${c.steps.map((s) => `<li>${esc(s)}</li>`).join("")}<li>${PROOF_STEP}</li></ol>
     </div>`).join(""));
+    // QR codes appear only after their bytes match the pinned hash (see verifiedQr).
+    ch.filter((c) => c.qr && c.qr.src).forEach((c) => {
+      const slot = $(`[data-qr-for="${c.id}"]`);
+      verifiedQr(c.qr).then((url) => {
+        slot.innerHTML = `<img class="qr" src="${url}" alt="${esc(c.qr.alt)}" width="220" height="220">
+          <p class="qr-payee">Before you pay, check that your app shows <b>${esc(c.qr.payee)}</b> as the recipient.</p>
+          ${c.qr.caption ? `<p class="small">${esc(c.qr.caption)}</p>` : ""}
+          <p class="small"><a href="${url}" download="angat-buhay-qr-ph.png">Download QR image</a> (${esc(c.qr.size)}). On a phone, save it, then choose “Upload QR” in ${esc(c.qr.app || "the " + c.name)} app.</p>`;
+      }, () => {
+        slot.innerHTML = `<p class="banner" style="font-weight:400">The QR code couldn't be verified, so it isn't shown. Please use another channel, or email <a href="mailto:donations@angatbuhay.ph">donations@angatbuhay.ph</a>.</p>`;
+      });
+    });
     const tabs = $$("#donate-tabs [role=tab]");
     function select(t) {
       tabs.forEach((x) => { const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; $("#" + x.getAttribute("aria-controls")).hidden = !on; });
@@ -949,20 +993,10 @@ const ACCOUNT_PLACEHOLDER = { "BDO": "0000 000 0000", "BPI": "0000-0000-00", "BP
 
   pages.volunteer = () => {
     fill("volunteer-stats", statsBlock(D.impactStats.filter((s) => s.pillar === "community-engagement")));
-    fill("volunteer-pillars", D.pillars.map((p) => `<label style="font-weight:400"><input type="checkbox"> ${esc(p.name)}</label>`).join(""));
-    fill("volunteer-region", `<option value="">Select</option>` + D.areas.filter((a) => a.type === "region").map((r) => `<option>${esc(r.name)}</option>`).join("") + `<option>Outside the Philippines</option>`);
-    const f = $("#volunteer-form");
-    if (f) f.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const picked = $$("#volunteer-pillars input:checked").length;
-      const err = $("#v-pillars-error");
-      if (!picked) { err.hidden = false; $("#volunteer-pillars input").focus(); return; }
-      err.hidden = true;
-      const done = $("#volunteer-done");
-      $("#v-done-name").textContent = $("#v-name").value.trim().split(" ")[0];
-      $("#v-done-email").textContent = $("#v-email").value.trim();
-      f.hidden = true; done.hidden = false; done.focus();
-    });
+    // Same email as the ABVN project page's button: one subject and template for both.
+    const part = (projectBy("abvn") || {}).participation || {};
+    const btn = $("#volunteer-email");
+    if (btn && part.mailSubject) btn.href = `mailto:${D.org.partnershipsEmail}?subject=${encodeURIComponent(part.mailSubject)}&body=${encodeURIComponent(part.mailBody || "")}`;
   };
 
   /* Fundraisers split by date: upcoming (today or later, soonest first) and past (latest first). */

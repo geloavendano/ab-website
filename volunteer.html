@@ -32,46 +32,32 @@
       <!-- Anchor stays #how-it-works so existing links keep working. Steps are Angat Buhay's wording (content doc 10.2). -->
       <h2>How to join the Angat Bayanihan Volunteer Network (ABVN)</h2>
       <div class="grid c3">
-        <div class="card"><div class="body"><span class="eyebrow">Step 1</span><h3>Express your interest</h3><p class="sub">Fill out the Expression of Interest form to let us know your organization would like to join.</p></div></div>
+        <div class="card"><div class="body"><span class="eyebrow">Step 1</span><h3>Express your interest</h3><p class="sub">Email us to let us know your organization would like to join. Use the button below: the email lists what to include.</p></div></div>
         <div class="card"><div class="body"><span class="eyebrow">Step 2</span><h3>Apply through the ABVN Portal</h3><p class="sub">The Angat Buhay team will review your submission to learn more about your organization and its work. After the review, we’ll get in touch with instructions on how to complete your application in the ABVN Portal.</p></div></div>
         <div class="card"><div class="body"><span class="eyebrow">Step 3</span><h3>Complete your onboarding</h3><p class="sub">Look out for updates from Angat Buhay. If we ask for revisions or additional documents, follow the instructions we share to complete your application and onboarding.</p></div></div>
       </div>
       <div class="card" style="margin-top:24px"><div class="body">
-        <h3>Your interest form should include</h3>
+        <h3>Your email should include</h3>
         <ul style="margin:0">
           <li>Your organization’s name, where you operate, and a brief description of your work.</li>
           <li>Links we can use to verify your organization’s work, such as your official website, social media pages, or public posts about your activities.</li>
           <li>A recommendation letter from a current ABVN member organization.</li>
         </ul>
       </div></div>
-      <div class="note">The current Volunteer and Partner buttons just open an email app with no explanation (audit finding). This lays out the process first.</div>
+      <div class="note">The current Volunteer and Partner buttons just open an email app with no explanation (audit finding). This lays out the process first, then offers the email.</div>
     </div>
   </section>
 
   <section class="section" id="signup">
     <div class="wrap" style="max-width:720px">
-      <h2>Sign up</h2>
-      <div class="note">OPEN DECISION: an on-site form means storing personal data (consent, retention, access control under the Data Privacy Act). The alternative is linking to the network's existing sign-up process. This form shows the on-site option.</div>
-      <form id="volunteer-form">
-        <div class="grid c2" style="gap:0 16px">
-          <div class="field"><label for="v-name" class="req">Full name</label><input id="v-name" type="text" autocomplete="name" required></div>
-          <div class="field"><label for="v-email" class="req">Email</label><input id="v-email" type="email" autocomplete="email" required></div>
-          <div class="field"><label for="v-phone">Mobile number (optional)</label><input id="v-phone" type="tel" autocomplete="tel"></div>
-          <div class="field"><label for="volunteer-region" class="req">Where are you based?</label><select id="volunteer-region" required></select></div>
-        </div>
-        <fieldset class="field" style="border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px">
-          <legend style="font-weight:600;font-size:14px;padding:0 4px" class="req">Pillars you'd like to support</legend>
-          <div id="volunteer-pillars" style="display:grid;gap:4px"></div>
-          <p id="v-pillars-error" class="small" role="alert" hidden style="margin:8px 0 0;font-weight:700">Choose at least one pillar.</p>
-        </fieldset>
-        <div class="field"><label for="v-org">Are you part of an organization? (optional)</label><input id="v-org" type="text"></div>
-        <p class="small muted">Fields marked * are required.</p>
-        <div class="field"><label style="font-weight:400"><input type="checkbox" required> I agree that Angat Buhay may use these details to contact me about volunteering, as described in the <a href="privacy.html">privacy notice</a>. I also agree that Angat Buhay will store my volunteer sign-ups for only 12 months to participate in a volunteer activity.</label></div>
-        <button class="btn solid" type="submit">Send</button>
-      </form>
-      <div id="volunteer-done" class="banner" hidden tabindex="-1" role="status">
-        <p style="margin:0 0 8px">Salamat, <span id="v-done-name"></span>! We'll email <b id="v-done-email"></b> within 5 working days with an orientation schedule. <span class="sample-tag">PLACEHOLDER</span></p>
-        <p class="small" style="margin:0;font-weight:400"><b>Prototype only:</b> nothing was sent or stored. The live form will save to the CMS and send this confirmation by email.</p>
+      <!-- Sign-up is by email for now (Angat Buhay, Dec 2026): no on-site form, so no personal data is stored by the website.
+           The email template is the ABVN project's (data.js), so both pages ask for the same details. -->
+      <h2>Email your interest</h2>
+      <div class="card contact-card">
+        <div><span class="contact-card__label">Angat Bayanihan Volunteer Network</span>
+          <b class="contact-card__name">Tell us about your organization</b>
+          <div class="small muted">Attach one recommendation letter from a current ABVN member organization.</div></div>
+        <a class="btn solid" id="volunteer-email" href="mailto:partnerships@angatbuhay.ph">Email your interest</a>
       </div>
     </div>
   </section>
